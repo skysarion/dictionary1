@@ -4,6 +4,8 @@ import dictionary.service.DictionaryService;
 import dictionary.service.impl.LatinDictionary;
 import dictionary.service.impl.NumericDictionary;
 import dictionary.model.DictionaryEntry;
+import java.io.*;
+import java.nio.file.*;
 
 import java.util.Scanner;
 
@@ -13,10 +15,16 @@ public class Main {
         DictionaryService dict1 = new LatinDictionary();
         DictionaryService dict2 = new NumericDictionary();
 
-        dict1.loadFromFile("src/latin.txt");
-        dict2.loadFromFile("src/numeric.txt");
-
         Scanner scanner = new Scanner(System.in);
+        System.out.print("Введите путь к файлу 1: ");
+        String file1 = scanner.nextLine();
+        System.out.print("Введите путь к файлу 2: ");
+        String file2 = scanner.nextLine();
+        //"src/latin.txt" "src/numeric.txt"
+        dict1.loadFromFile(file1);
+        dict2.loadFromFile(file2);
+
+
         DictionaryService current = dict1;
 
         while (true) {
@@ -66,8 +74,8 @@ public class Main {
                     break;
 
                 case 0:
-                    dict1.saveToFile("src//latin.txt");
-                    dict2.saveToFile("src/numeric.txt");
+                    dict1.saveToFile(file1);
+                    dict2.saveToFile(file2);
                     return;
             }
         }
