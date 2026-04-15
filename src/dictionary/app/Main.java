@@ -16,6 +16,7 @@ public class Main {
         DictionaryService dict2 = new NumericDictionary();
 
         Scanner scanner = new Scanner(System.in);
+        System.out.print("Здравствуйте!");
         System.out.print("Введите путь к файлу 1: ");
         String file1 = scanner.nextLine();
         System.out.print("Введите путь к файлу 2: ");
